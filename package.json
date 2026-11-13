@@ -1,0 +1,54 @@
+{
+  "name": "@fromeroc9/testform-mcp",
+  "version": "1.0.0",
+  "description": "Official Model Context Protocol (MCP) server for Testform (Test-as-Code): plan, apply, validate, query, scaffold, and report test suites with AI assistants.",
+  "author": "Flavio Romero <flavio.arc9@gmail.com>",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "testform-mcp": "./dist/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fromeroc9/testform-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "testform",
+    "test-as-code",
+    "testing",
+    "gherkin",
+    "bdd",
+    "qa",
+    "ai-agent",
+    "claude",
+    "cursor",
+    "antigravity"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.6.0",
+    "yaml": "^2.7.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}
