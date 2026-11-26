@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.0.1] - 2026-11-13
+
+### Added
+
+- **Authoritative AI Agent Rules (`TESTFORM_AGENT_RULES.md`):**
+  - Bundled `TESTFORM_AGENT_RULES.md` with declarative syntax contracts, scope placement rules for `testcase`, `testrun`, `testplan`, and `bug`, attachment governance guidelines, and common anti-patterns for MCP clients (`Cursor`, `Claude Code`, `Antigravity`, `Copilot`).
+
+---
+
 ## [1.0.0] - 2026-11-13
 
 ### Added
