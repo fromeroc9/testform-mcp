@@ -18,8 +18,12 @@ import { queryToolSchema, handleQueryTool } from "./tools/query.js";
 import { showToolSchema, handleShowTool } from "./tools/show.js";
 import { statusToolSchema, handleStatusTool } from "./tools/status.js";
 import { scaffoldToolSchema, handleScaffoldTool } from "./tools/scaffold.js";
-import { reportToolSchema, handleReportTool } from "./tools/report.js";
+import { reportToolSchema, handleReportTool, REPORT_TYPES, REPORT_FORMATS } from "./tools/report.js";
 import { attachToolSchema, handleAttachTool } from "./tools/attach.js";
+import { importToolSchema, handleImportTool } from "./tools/import.js";
+import { diffToolSchema, handleDiffTool } from "./tools/diff.js";
+import { destroyToolSchema, handleDestroyTool } from "./tools/destroy.js";
+import { forceUnlockToolSchema, handleForceUnlockTool } from "./tools/force-unlock.js";
 
 // Resources
 import { stateResourceUri, handleStateResource } from "./resources/state.js";
@@ -225,32 +229,48 @@ export function createTestformMcpServer(): Server {
         {
           name: "testform_report",
           description:
-            "Generates modular QA reports in Markdown, JSON, HTML, Excel (.xlsx), or Word (.docx).",
+            "Generates modular QA reports (summaries, 2D bidimensional matrix, manual vs automated, traceability, coverage) in Markdown, JSON, CSV, HTML, Excel (.xlsx), or Word (.docx).",
           inputSchema: {
             type: "object",
             properties: {
               type: {
                 type: "string",
-                enum: [
-                  "testcase-summary",
-                  "testrun-summary",
-                  "testrun-detailed",
-                  "testplan-summary",
-                  "defects",
-                  "traceability",
-                  "coverage",
-                  "raw",
-                ],
+                enum: [...REPORT_TYPES],
                 description: "Report type.",
               },
               format: {
                 type: "string",
-                enum: ["md", "json", "csv", "html", "xlsx", "docx"],
+                enum: [...REPORT_FORMATS],
                 description: "Export format.",
               },
               target: {
                 type: "string",
                 description: "Scope filter or suite reference.",
+              },
+              filter: {
+                type: "string",
+                description: "Filter expression (e.g. 'status=failed' or 'squad=payments').",
+              },
+              groupBy: {
+                type: "string",
+                description: "Primary grouping field (for bidimensional matrix).",
+              },
+              secondaryGroupBy: {
+                type: "string",
+                description: "Secondary grouping field (for bidimensional matrix).",
+              },
+              fields: {
+                type: "string",
+                description: "Comma-separated custom fields to include, or 'all'.",
+              },
+              source: {
+                type: "string",
+                enum: ["state", "files"],
+                description: "Data source: 'state' (default) or 'files' (filesystem simulation).",
+              },
+              fromFiles: {
+                type: "boolean",
+                description: "Generate report directly from local .feature files.",
               },
               out: {
                 type: "string",
@@ -261,6 +281,127 @@ export function createTestformMcpServer(): Server {
                 description: "Root directory of the Testform project.",
               },
             },
+          },
+        },
+        {
+          name: "testform_import",
+          description:
+            "Imports execution results (JUnit XML, Playwright JSON, Cucumber JSON) into a .run.feature file or binds an existing remote issue to a local scenario.",
+          inputSchema: {
+            type: "object",
+            properties: {
+              results: {
+                type: "string",
+                description: "Path to execution results file (.xml or .json).",
+              },
+              target: {
+                type: "string",
+                description: "Destination .run.feature path to create or update.",
+              },
+              out: {
+                type: "string",
+                description: "Alias for target .run.feature path.",
+              },
+              autoCreateBugs: {
+                type: "boolean",
+                description: "Automatically create .bug.feature drafts for failed scenarios.",
+              },
+              address: {
+                type: "string",
+                description: "Scenario address when binding a remote issue instead of importing results.",
+              },
+              issueNumber: {
+                type: "string",
+                description: "Remote issue ID/number for the address.",
+              },
+              lock: {
+                type: "boolean",
+                description: "Acquire state lock during import (default true).",
+              },
+              workspaceDir: {
+                type: "string",
+                description: "Root directory of the Testform project.",
+              },
+            },
+          },
+        },
+        {
+          name: "testform_diff",
+          description:
+            "Displays human-readable differences between local .feature specifications and tracked state.",
+          inputSchema: {
+            type: "object",
+            properties: {
+              target: {
+                type: "string",
+                description: "Optional target resource or file to diff.",
+              },
+              refresh: {
+                type: "boolean",
+                description: "Refresh remote state before diffing (default true).",
+              },
+              workspaceDir: {
+                type: "string",
+                description: "Root directory of the Testform project.",
+              },
+            },
+          },
+        },
+        {
+          name: "testform_destroy",
+          description:
+            "Destroys remote-managed Testform resources according to configuration and updates state.",
+          inputSchema: {
+            type: "object",
+            properties: {
+              target: {
+                type: "string",
+                description: "Optional target resource address to destroy.",
+              },
+              autoApprove: {
+                type: "boolean",
+                description: "Skip confirmation prompt (default true).",
+              },
+              lock: {
+                type: "boolean",
+                description: "Acquire state lock (default true).",
+              },
+              parallelism: {
+                type: "number",
+                description: "Concurrent deletion limit passed as --parallelism <n>.",
+              },
+              workspaceDir: {
+                type: "string",
+                description: "Root directory of the Testform project.",
+              },
+            },
+          },
+        },
+        {
+          name: "testform_force_unlock",
+          description:
+            "Forcefully releases a stuck state lock by lockId.",
+          inputSchema: {
+            type: "object",
+            properties: {
+              lockId: {
+                type: "string",
+                description: "Lock ID to release.",
+              },
+              force: {
+                type: "boolean",
+                description: "Skip confirmation prompt (default true).",
+              },
+              statePath: {
+                type: "string",
+                description: "Optional path to state file.",
+              },
+              workspaceDir: {
+                type: "string",
+                description: "Root directory of the Testform project.",
+              },
+            },
+            required: ["lockId"],
           },
         },
         {
@@ -321,6 +462,14 @@ export function createTestformMcpServer(): Server {
           return await handleReportTool(reportToolSchema.parse(args || {}));
         case "testform_attach":
           return await handleAttachTool(attachToolSchema.parse(args || {}));
+        case "testform_import":
+          return await handleImportTool(importToolSchema.parse(args || {}));
+        case "testform_diff":
+          return await handleDiffTool(diffToolSchema.parse(args || {}));
+        case "testform_destroy":
+          return await handleDestroyTool(destroyToolSchema.parse(args || {}));
+        case "testform_force_unlock":
+          return await handleForceUnlockTool(forceUnlockToolSchema.parse(args || {}));
         default:
           throw new McpError(ErrorCode.MethodNotFound, `Unknown tool: ${name}`);
       }

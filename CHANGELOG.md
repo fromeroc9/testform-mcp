@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- **CLI-Parity MCP Tools (`src/tools/import.ts`, `src/tools/diff.ts`, `src/tools/destroy.ts`, `src/tools/force-unlock.ts`, `src/server.ts`):**
+  - Added `testform_import` (JUnit XML, Playwright JSON, and Cucumber JSON result ingestion or remote issue binding with optional `--auto-create-bugs`).
+  - Added `testform_diff` to inspect local `.feature` vs. `testform.state` drift differences.
+  - Added `testform_destroy` (with `target`, `autoApprove`, `lock`, and `parallelism` / `buildDestroyCliArgs`) to tear down remote-managed resources safely.
+  - Added `testform_force_unlock` to release stuck state locks by `lockId`.
+- **Full Report Parity & Test Coverage (`src/tools/report.ts`, `test/server.test.ts`, `README.md`):**
+  - Extended `testform_report` across all built-in report types (`bidimensional`, `manual-vs-automated`, `planned-vs-unplanned`, `test-case-activity`, etc.) and flags (`filter`, `groupBy`, `secondaryGroupBy`, `fields`, `source`, `fromFiles`).
+  - Added schema and CLI argument-builder unit tests in `test/server.test.ts` and updated `README.md`.
+
+---
+
 ## [1.0.1] - 2026-11-13
 
 ### Added

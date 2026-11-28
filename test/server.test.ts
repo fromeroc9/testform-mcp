@@ -12,6 +12,11 @@ import { handleSchemaResource } from "../src/resources/schema.js";
 import { handleSummaryResource } from "../src/resources/summary.js";
 import { generateCasesPrompt } from "../src/prompts/generate-cases.js";
 import { diagnoseBugPrompt } from "../src/prompts/diagnose-bug.js";
+import { buildReportCliArgs, reportToolSchema } from "../src/tools/report.js";
+import { buildImportCliArgs, importToolSchema } from "../src/tools/import.js";
+import { diffToolSchema } from "../src/tools/diff.js";
+import { buildDestroyCliArgs, destroyToolSchema } from "../src/tools/destroy.js";
+import { forceUnlockToolSchema } from "../src/tools/force-unlock.js";
 
 describe("Testform MCP Server", () => {
   let tmpDir: string;
@@ -156,5 +161,76 @@ scaffold {
     });
     expect(renderedBug).toContain("@bug");
     expect(renderedBug).toContain("tests/cart.case.feature.@tc-01");
+  });
+
+  it("should validate CLI-parity tool schemas and argument builders", () => {
+    const reportParsed = reportToolSchema.parse({
+      type: "bidimensional",
+      format: "xlsx",
+      groupBy: "squad",
+      secondaryGroupBy: "status",
+      fields: "priority,owner",
+      filter: "status=failed",
+      fromFiles: true,
+      out: "reports/matrix.xlsx",
+    });
+    expect(buildReportCliArgs(reportParsed)).toEqual([
+      "report",
+      "bidimensional",
+      "--format",
+      "xlsx",
+      "--filter",
+      "status=failed",
+      "--group-by",
+      "squad",
+      "--secondary-group-by",
+      "status",
+      "--fields",
+      "priority,owner",
+      "--from-files",
+      "--out",
+      "reports/matrix.xlsx",
+    ]);
+
+    const importResultsParsed = importToolSchema.parse({
+      results: "playwright-report/results.json",
+      target: "tests/runs/sprint1.run.feature",
+      autoCreateBugs: true,
+      lock: false,
+    });
+    expect(buildImportCliArgs(importResultsParsed)).toEqual([
+      "import",
+      "--results",
+      "playwright-report/results.json",
+      "--target",
+      "tests/runs/sprint1.run.feature",
+      "--auto-create-bugs",
+      "--lock=false",
+    ]);
+
+    const importIssueParsed = importToolSchema.parse({
+      address: "testcase.login.@tc-01",
+      issueNumber: "42",
+    });
+    expect(buildImportCliArgs(importIssueParsed)).toEqual(["import", "testcase.login.@tc-01", "42"]);
+    expect(() => buildImportCliArgs(importToolSchema.parse({}))).toThrow(/Either 'results'/);
+
+    expect(diffToolSchema.parse({ refresh: false }).refresh).toBe(false);
+    const destroyParsed = destroyToolSchema.parse({
+      autoApprove: true,
+      parallelism: 5,
+      target: "testcase.auth.case.feature.@tc-01",
+    });
+    expect(destroyParsed.autoApprove).toBe(true);
+    expect(buildDestroyCliArgs(destroyParsed)).toEqual([
+      "destroy",
+      "--input=false",
+      "--auto-approve",
+      "--parallelism",
+      "5",
+      "--target",
+      "testcase.auth.case.feature.@tc-01",
+    ]);
+    expect(forceUnlockToolSchema.parse({ lockId: "lock-123" }).force).toBe(true);
   });
 });
