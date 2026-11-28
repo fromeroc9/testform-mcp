@@ -1,10 +1,10 @@
-# 🤖 Testform MCP Server (`@fromeroc9/testform-mcp`)
+﻿# ðŸ¤– Testform MCP Server (`@fromeroc9/testform-mcp`)
 
 Official **Model Context Protocol (MCP)** server for **Testform** (Test-as-Code). Expose declarative QA orchestration, state ledger reconciliation, Gherkin DSL validation, and test authoring to AI assistants across **Claude Desktop**, **Cursor**, **Antigravity**, **VS Code**, and **Zed**.
 
 ---
 
-## ⚡ Quickstart
+## âš¡ Quickstart
 
 ### 1. Claude Desktop Configuration
 
@@ -51,7 +51,7 @@ node dist/index.js
 
 ---
 
-## 🛠️ MCP Tools
+## ðŸ› ï¸ MCP Tools
 
 | Tool | Description |
 |---|---|
@@ -71,7 +71,7 @@ node dist/index.js
 
 ---
 
-## 📦 MCP Resources
+## ðŸ“¦ MCP Resources
 
 | URI | MIME Type | Description |
 |---|---|---|
@@ -81,7 +81,7 @@ node dist/index.js
 
 ---
 
-## 💡 MCP Prompts
+## ðŸ’¡ MCP Prompts
 
 * **`generate-test-cases`**: Prompts the AI assistant to author high-coverage declarative BDD scenarios with sequential `@tc-*` tags from user stories.
 * **`diagnose-test-failure`**: Prompts the AI assistant to analyze testrun execution failures and author linked `@bug` specifications.
@@ -89,6 +89,6 @@ node dist/index.js
 
 ---
 
-## 📜 License
+## ðŸ“œ License
 
-GPL-3.0-or-later © [Flavio Romero](mailto:flavio.arc9@gmail.com)
+Apache-2.0 © [Flavio Romero](mailto:flavio.arc9@gmail.com)

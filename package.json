@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Official Model Context Protocol (MCP) server for Testform (Test-as-Code): plan, apply, validate, query, scaffold, and report test suites with AI assistants.",
   "author": "Flavio Romero <flavio.arc9@gmail.com>",
-  "license": "GPL-3.0-or-later",
+  "license": "Apache-2.0",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
