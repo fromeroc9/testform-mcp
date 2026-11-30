@@ -20,6 +20,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Extended `testform_report` across all built-in report types (`bidimensional`, `manual-vs-automated`, `planned-vs-unplanned`, `test-case-activity`, etc.) and flags (`filter`, `groupBy`, `secondaryGroupBy`, `fields`, `source`, `fromFiles`).
   - Added schema and CLI argument-builder unit tests in `test/server.test.ts` and updated `README.md`.
 
+### Changed
+
+- **Licensing & Documentation:**
+  - Relicensed the MCP server under Apache-2.0 and refreshed the README with corrected UTF-8 icons, ecosystem links, and MCP usage documentation.
+
 ---
 
 ## [1.0.1] - 2026-11-13
