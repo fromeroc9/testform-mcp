@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Raised the supported runtime requirement to Node.js `>=22.23.4` and documented it in the MCP quickstart.
 - **Hosted Studio Discovery (`README.md`):**
   - Added the Testform Studio deployment on Vercel to the ecosystem links.
+  - Replaced corrupted README placeholders and separators with clean Markdown and valid UTF-8.
 - **Licensing & Documentation:**
   - Relicensed the MCP server under Apache-2.0 and refreshed the README with corrected UTF-8 icons, ecosystem links, and MCP usage documentation.
 

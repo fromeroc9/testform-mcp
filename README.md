@@ -19,7 +19,7 @@
 
 ---
 
-## ?? Overview
+## 🧠 Overview
 
 The **Testform MCP Server** (`@fromeroc9/testform-mcp`) implements Anthropic's **Model Context Protocol (MCP)** to expose declarative QA orchestration, state ledger reconciliation, Gherkin DSL validation, and test authoring to AI assistants across **Claude Desktop**, **Cursor**, **Antigravity**, **VS Code**, and **Windsurf**.
 
@@ -27,19 +27,19 @@ AI agents can evaluate execution diffs (`testform plan`), reconcile state (`test
 
 ---
 
-## ?? The Testform Ecosystem
+## 🌐 The Testform Ecosystem
 
 | Product | Description | Links & Repositories |
 | :--- | :--- | :--- |
-| ? **Testform CLI & SDK** | Core declarative state engine, CLI toolchain, and programmatic TypeScript SDK. | [GitHub: fromeroc9/testform](https://github.com/fromeroc9/testform) � [NPM Package](https://www.npmjs.com/package/@fromeroc9/testform) |
-| ??? **Testform Studio** | Modern visual desktop & web IDE for Test-as-Code. Visual canvases for Test Cases, Runs, Plans, Defects, and Drift Inspection. | 🌐 **[Open on Vercel](https://testform-studio.vercel.app)** · [GitHub: fromeroc9/testform-studio](https://github.com/fromeroc9/testform-studio) |
-| ?? **VS Code Extension** | Official IDE language support: Gherkin DSL IntelliSense, AST diagnostics, Test Explorer, and state visualizer. | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=fromeroc9.testform-dsl) � [GitHub: fromeroc9/testform-vscode](https://github.com/fromeroc9/testform-vscode) |
-| ?? **Documentation Portal** | Comprehensive bilingual documentation, guides, architecture deep-dives, and tutorials. | ?? **[testform-docs Portal](https://fromeroc9.github.io/testform-docs/)** � [GitHub: fromeroc9/testform-docs](https://github.com/fromeroc9/testform-docs) |
-| ?? **Testform MCP Server** | Model Context Protocol server exposing Testform tools, prompts, and resources to AI assistants. | [GitHub: fromeroc9/testform-mcp](https://github.com/fromeroc9/testform-mcp) |
+| ⚡ **Testform CLI & SDK** | Core declarative state engine, CLI toolchain, and programmatic TypeScript SDK. | [GitHub: fromeroc9/testform](https://github.com/fromeroc9/testform) · [NPM Package](https://www.npmjs.com/package/@fromeroc9/testform) |
+| 🖥️ **Testform Studio** | Modern visual desktop & web IDE for Test-as-Code. Visual canvases for Test Cases, Runs, Plans, Defects, and Drift Inspection. | 🌐 **[Open on Vercel](https://testform-studio.vercel.app)** · [GitHub: fromeroc9/testform-studio](https://github.com/fromeroc9/testform-studio) |
+| 🧩 **VS Code Extension** | Official IDE language support: Gherkin DSL IntelliSense, AST diagnostics, Test Explorer, and state visualizer. | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=fromeroc9.testform-dsl) · [GitHub: fromeroc9/testform-vscode](https://github.com/fromeroc9/testform-vscode) |
+| 📖 **Documentation Portal** | Comprehensive bilingual documentation, guides, architecture deep-dives, and tutorials. | 🌐 **[testform-docs Portal](https://fromeroc9.github.io/testform-docs/)** · [GitHub: fromeroc9/testform-docs](https://github.com/fromeroc9/testform-docs) |
+| 🤖 **Testform MCP Server** | Model Context Protocol server exposing Testform tools, prompts, and resources to AI assistants. | [GitHub: fromeroc9/testform-mcp](https://github.com/fromeroc9/testform-mcp) |
 
 ---
 
-## ? Quickstart
+## 🚀 Quickstart
 
 Requires **Node.js 22.23.4 or newer**.
 
@@ -93,7 +93,7 @@ Add to your `mcp_config.json`:
 
 ---
 
-## ??? MCP Tools
+## 🛠️ MCP Tools
 
 | Tool | Description |
 |---|---|
@@ -113,7 +113,7 @@ Add to your `mcp_config.json`:
 
 ---
 
-## ?? MCP Resources
+## 📚 MCP Resources
 
 | URI | MIME Type | Description |
 |---|---|---|
@@ -123,7 +123,7 @@ Add to your `mcp_config.json`:
 
 ---
 
-## ?? MCP Prompts
+## 💬 MCP Prompts
 
 * **`generate-test-cases`**: Prompts the AI assistant to author high-coverage declarative BDD scenarios with sequential `@tc-*` tags from user stories.
 * **`diagnose-test-failure`**: Prompts the AI assistant to analyze testrun execution failures and author linked `@bug` specifications.
@@ -131,6 +131,6 @@ Add to your `mcp_config.json`:
 
 ---
 
-## ?? License
+## ⚖️ License
 
-Apache-2.0 � [Flavio Romero](mailto:flavio.arc9@gmail.com)
+Apache-2.0 — [Flavio Romero](mailto:flavio.arc9@gmail.com)
