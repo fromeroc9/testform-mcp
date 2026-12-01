@@ -1,6 +1,6 @@
 {
   "name": "@fromeroc9/testform-mcp",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Official Model Context Protocol (MCP) server for Testform (Test-as-Code): plan, apply, validate, query, scaffold, and report test suites with AI assistants.",
   "engines": {
     "node": ">=22.23.4"
